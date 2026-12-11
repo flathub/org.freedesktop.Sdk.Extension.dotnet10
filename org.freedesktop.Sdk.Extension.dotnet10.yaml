@@ -112,7 +112,7 @@ modules:
           - mkdir -p /app/lib/dotnet
           - mkdir -p /app/bin
           - cp -r /usr/lib/sdk/dotnet10/lib/{dotnet,host,shared} /app/lib/dotnet
-          - ln -s /app/lib/dotnet/dotnet /app/bin/dotnet
+          - if [ ! -f "/app/bin/dotnet" ]; then ln -s /app/lib/dotnet/dotnet /app/bin/dotnet; fi
         dest-filename: install.sh
       - type: script
         commands:
